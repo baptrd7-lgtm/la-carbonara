@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Carbonara - Restaurant Italien à Thonon-les-Bains</title>
+
+    <!-- SEO -->
+    <meta name="description" content="La Carbonara, restaurant italien authentique à Thonon-les-Bains. Pâtes fraîches, pizzas artisanales, spécialités italiennes. Réservez votre table en ligne.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="La Carbonara - Restaurant Italien à Thonon-les-Bains">
+    <meta property="og:description" content="Saveurs italiennes authentiques au cœur de Thonon-les-Bains.">
+    <meta property="og:image" content="images/la-carbonara.jpg">
+    <meta property="og:type" content="restaurant">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "La Carbonara",
+        "description": "Restaurant italien authentique à Thonon-les-Bains",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Place du Marché",
+            "addressLocality": "Thonon-les-Bains",
+            "postalCode": "74200",
+            "addressCountry": "FR"
+        },
+        "servesCuisine": "Italian",
+        "priceRange": "€€",
+        "image": "images/la-carbonara.jpg"
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="stylecarbo.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        terracotta: {
+                            50: '#fdf5f3', 100: '#fbe8e2', 200: '#f7d0c4',
+                            300: '#f0af9c', 400: '#e6856d', 500: '#d86446',
+                            600: '#c54d35', 700: '#a53e2b', 800: '#883627', 900: '#713125',
+                        },
+                        cream: '#faf7f2',
+                        charcoal: '#2d3436',
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-charcoal bg-cream">
+
+    <!-- Back to Top -->
+    <button id="back-to-top" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-terracotta-600 text-white rounded-full shadow-xl flex items-center justify-center opacity-0 translate-y-4 transition-all duration-300 hover:bg-terracotta-700 hover:scale-110">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Floating call button -->
+    <a href="tel:+33450XXXXXX" aria-label="Appeler le restaurant" class="fixed bottom-6 left-6 z-50 flex items-center gap-2 bg-charcoal text-white px-4 py-3 rounded-full shadow-xl hover:bg-terracotta-700 transition-all duration-300 hover:scale-105">
+        <i data-lucide="phone" class="w-4 h-4"></i>
+        <span class="text-sm font-medium hidden sm:block">Appeler</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#hero" class="nav-logo font-display text-2xl md:text-3xl font-bold text-white transition-colors duration-300">La Carbonara</a>
+                <ul class="hidden md:flex space-x-8 text-sm font-medium">
+                    <li><a href="#menu"        class="nav-link text-white/90 hover:text-white transition-colors">La Carte</a></li>
+                    <li><a href="#reservation" class="nav-link text-white/90 hover:text-white transition-colors">Réserver</a></li>
+                    <li><a href="#galerie"     class="nav-link text-white/90 hover:text-white transition-colors">Galerie</a></li>
+                    <li><a href="#avis"        class="nav-link text-white/90 hover:text-white transition-colors">Avis</a></li>
+                    <li><a href="#contact"     class="nav-link text-white/90 hover:text-white transition-colors">Contact</a></li>
+                </ul>
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden text-white">
+                    <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 border-t border-white/20 mt-4">
+                <ul class="space-y-3 text-center">
+                    <li><a href="#menu"        class="block text-white/90 hover:text-white py-1 transition-colors">La Carte</a></li>
+                    <li><a href="#reservation" class="block text-white/90 hover:text-white py-1 transition-colors">Réserver</a></li>
+                    <li><a href="#galerie"     class="block text-white/90 hover:text-white py-1 transition-colors">Galerie</a></li>
+                    <li><a href="#avis"        class="block text-white/90 hover:text-white py-1 transition-colors">Avis</a></li>
+                    <li><a href="#contact"     class="block text-white/90 hover:text-white py-1 transition-colors">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="hero-bg absolute inset-0" style="background-image: url('images/la-carbonara.jpg');">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80"></div>
+        </div>
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+        </div>
+        <div class="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
+            <p class="hero-subtitle font-display italic text-xl md:text-2xl mb-4 text-terracotta-300">— Trattoria authentique —</p>
+            <h1 class="hero-title font-display text-6xl md:text-8xl font-bold mb-6 leading-none">La Carbonara</h1>
+            <p class="hero-text text-xl md:text-2xl mb-10 font-light tracking-wide text-white/80">L'authenticité italienne au cœur de Thonon</p>
+            <div class="hero-buttons flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu" class="btn-primary px-8 py-4 bg-terracotta-600 hover:bg-terracotta-700 rounded-full transition-all duration-300 hover:scale-105 font-medium text-lg shadow-lg">
+                    Découvrir la Carte
+                </a>
+                <a href="#reservation" class="px-8 py-4 border-2 border-white/80 hover:bg-white hover:text-charcoal rounded-full transition-all duration-300 font-medium text-lg backdrop-blur-sm">
+                    Réserver une Table
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60">
+            <span class="text-xs tracking-widest uppercase">Découvrir</span>
+            <div class="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center pt-2">
+                <div class="scroll-dot w-1.5 h-1.5 bg-white rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="bg-terracotta-600 py-12 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="stat-item">
+                    <div class="font-display text-4xl md:text-5xl font-bold mb-1"><span class="counter" data-target="15">0</span>+</div>
+                    <p class="text-white/80 text-sm uppercase tracking-wider">Ans d'expérience</p>
+                </div>
+                <div class="stat-item">
+                    <div class="font-display text-4xl md:text-5xl font-bold mb-1"><span class="counter" data-target="40">0</span>+</div>
+                    <p class="text-white/80 text-sm uppercase tracking-wider">Plats italiens</p>
+                </div>
+                <div class="stat-item">
+                    <div class="font-display text-4xl md:text-5xl font-bold mb-1"><span class="counter" data-target="98">0</span>%</div>
+                    <p class="text-white/80 text-sm uppercase tracking-wider">Clients satisfaits</p>
+                </div>
+                <div class="stat-item">
+                    <div class="font-display text-4xl md:text-5xl font-bold mb-1"><span class="counter" data-target="500">0</span>+</div>
+                    <p class="text-white/80 text-sm uppercase tracking-wider">Avis positifs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left">
+                    <span class="text-terracotta-500 font-medium uppercase tracking-widest text-sm">Notre histoire</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-6">Benvenuti<br><em class="text-terracotta-600">da noi</em></h2>
+                    <p class="text-lg leading-relaxed mb-4 text-gray-700">
+                        Au cœur de Thonon-les-Bains, <span class="font-semibold text-charcoal">La Carbonara</span> vous accueille dans une ambiance chaleureuse et authentique. Notre trattoria vous transporte directement en Italie avec des recettes transmises de génération en génération.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-500">Chaque plat est préparé avec passion, en utilisant des ingrédients frais importés directement d'Italie.</p>
+                    <div class="flex items-center gap-3 mt-8">
+                        <div class="w-12 h-1 bg-terracotta-600 rounded"></div>
+                        <span class="text-terracotta-600 font-display italic text-lg">Fatto con amore</span>
+                    </div>
+                </div>
+                <div class="reveal-right relative">
+                    <div class="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="images/20180525-210514-largejpg.jpg" alt="Ambiance La Carbonara" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-terracotta-600 text-white p-6 rounded-xl shadow-xl">
+                        <p class="font-display text-3xl font-bold">15</p>
+                        <p class="text-sm text-white/80">ans de passion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="py-24 bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-terracotta-500 font-medium uppercase tracking-widest text-sm">À table</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-4 text-terracotta-700">La Carte</h2>
+                <p class="text-gray-500 text-lg">Nos spécialités italiennes authentiques</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal-up">
+                <button class="menu-tab active" data-tab="antipasti"><i data-lucide="utensils" class="w-4 h-4"></i> Antipasti</button>
+                <button class="menu-tab" data-tab="primi"><i data-lucide="chef-hat" class="w-4 h-4"></i> Primi Piatti</button>
+                <button class="menu-tab" data-tab="secondi"><i data-lucide="flame" class="w-4 h-4"></i> Secondi</button>
+                <button class="menu-tab" data-tab="dolci"><i data-lucide="cake" class="w-4 h-4"></i> Dolci</button>
+            </div>
+
+            <div id="tab-antipasti" class="menu-panel grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Bruschetta alla Pomodoro</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">8.50€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Tomates fraîches, basilic, ail et huile d'olive extra vierge</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Carpaccio di Manzo</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">12.00€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Fines tranches de bœuf, roquette, parmesan et citron</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Burrata Pugliese</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">11.50€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Burrata crémeuse, tomates cerises et pesto maison</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Planche Italienne</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">16.00€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Sélection de charcuteries et fromages italiens</p>
+                </div>
+            </div>
+
+            <div id="tab-primi" class="menu-panel hidden grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <div class="menu-item bg-white p-6 rounded-2xl border-2 border-terracotta-300 shadow-sm hover:shadow-xl transition-all duration-300 relative">
+                    <span class="absolute top-3 right-3 text-xs bg-terracotta-600 text-white px-2 py-1 rounded-full">⭐ Spécialité</span>
+                    <h4 class="font-display text-xl font-semibold mb-1 pr-24">Carbonara Classica</h4>
+                    <span class="text-terracotta-600 font-bold text-lg">14.50€</span>
+                    <p class="text-gray-500 text-sm mt-2">Notre recette signature : guanciale, œufs, pecorino et poivre noir</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border-2 border-terracotta-300 shadow-sm hover:shadow-xl transition-all duration-300 relative">
+                    <span class="absolute top-3 right-3 text-xs bg-terracotta-600 text-white px-2 py-1 rounded-full">⭐ Spécialité</span>
+                    <h4 class="font-display text-xl font-semibold mb-1 pr-24">Lasagne della Nonna</h4>
+                    <span class="text-terracotta-600 font-bold text-lg">15.00€</span>
+                    <p class="text-gray-500 text-sm mt-2">Pâtes fraîches, ragù bolognese et béchamel gratinées</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Cacio e Pepe</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">13.00€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Pecorino romano et poivre noir concassé</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Risotto ai Funghi Porcini</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">16.50€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Risotto crémeux aux cèpes et parmesan</p>
+                </div>
+            </div>
+
+            <div id="tab-secondi" class="menu-panel hidden grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Osso Buco alla Milanese</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">24.00€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Jarret de veau braisé, gremolata et risotto safranné</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Saltimbocca alla Romana</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">22.00€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Escalope de veau, prosciutto et sauge</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Branzino al Forno</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">26.00€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Bar de ligne rôti, légumes de saison</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Pizza Margherita DOC</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">13.50€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Tomate San Marzano, mozzarella di bufala, basilic</p>
+                </div>
+            </div>
+
+            <div id="tab-dolci" class="menu-panel hidden grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Tiramisù</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">7.50€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Mascarpone, café et cacao</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Panna Cotta</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">6.50€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Coulis de fruits rouges</p>
+                </div>
+                <div class="menu-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-display text-xl font-semibold">Cannoli Siciliani</h4>
+                        <span class="text-terracotta-600 font-bold text-lg ml-4 flex-shrink-0">8.00€</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Ricotta, pistaches et chocolat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation -->
+    <section id="reservation" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-12 reveal-up">
+                    <span class="text-terracotta-500 font-medium uppercase tracking-widest text-sm">À votre service</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-4 text-terracotta-700">Réservation</h2>
+                    <p class="text-gray-500 text-lg">Réservez votre table pour une expérience inoubliable</p>
+                </div>
+
+                <form id="reservation-form" class="bg-cream p-8 md:p-10 rounded-3xl shadow-lg reveal-up">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="nom" class="block text-sm font-medium mb-2">Nom complet</label>
+                            <div class="relative">
+                                <i data-lucide="user" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                <input type="text" id="nom" name="nom" required placeholder="Jean Dupont"
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-terracotta-400 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                <input type="email" id="email" name="email" required placeholder="jean@exemple.fr"
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-terracotta-400 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="telephone" class="block text-sm font-medium mb-2">Téléphone</label>
+                            <div class="relative">
+                                <i data-lucide="phone" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                <input type="tel" id="telephone" name="telephone" required placeholder="06 12 34 56 78"
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-terracotta-400 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="personnes" class="block text-sm font-medium mb-2">Nombre de personnes</label>
+                            <div class="relative">
+                                <i data-lucide="users" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                <select id="personnes" name="personnes" required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-terracotta-400 focus:border-transparent transition-all">
+                                    <option value="">Sélectionnez</option>
+                                    <option>1 personne</option><option>2 personnes</option>
+                                    <option>3 personnes</option><option>4 personnes</option>
+                                    <option>5 personnes</option><option>6 personnes</option>
+                                    <option>7+ personnes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="date" class="block text-sm font-medium mb-2">Date</label>
+                            <div class="relative">
+                                <i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                <input type="date" id="date" name="date" required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-terracotta-400 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="heure" class="block text-sm font-medium mb-2">Heure</label>
+                            <div class="relative">
+                                <i data-lucide="clock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                                <select id="heure" name="heure" required
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-terracotta-400 focus:border-transparent transition-all">
+                                    <option value="">Sélectionnez</option>
+                                    <option>12:00</option><option>12:30</option>
+                                    <option>13:00</option><option>13:30</option>
+                                    <option>19:00</option><option>19:30</option>
+                                    <option>20:00</option><option>20:30</option><option>21:00</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-8">
+                        <label for="message" class="block text-sm font-medium mb-2">Message (optionnel)</label>
+                        <textarea id="message" name="message" rows="3"
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-terracotta-400 focus:border-transparent transition-all"
+                            placeholder="Allergies, occasions spéciales, demandes particulières..."></textarea>
+                    </div>
+                    <button type="submit" id="submit-btn"
+                        class="w-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold py-4 rounded-xl transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2 text-lg shadow-lg shadow-terracotta-600/20">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i>
+                        Confirmer la réservation
+                    </button>
+                    <p class="text-center text-sm text-gray-400 mt-4 flex items-center justify-center gap-1">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-terracotta-400"></i>
+                        Confirmation par email et téléphone sous 24h
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="galerie" class="py-24 bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 reveal-up">
+                <span class="text-terracotta-500 font-medium uppercase tracking-widest text-sm">Chez nous</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-4 text-terracotta-700">Galerie</h2>
+                <p class="text-gray-500 text-lg">Découvrez notre ambiance et nos créations</p>
+            </div>
+            <div class="masonry-grid">
+                <div class="masonry-item" data-caption="Notre Façade" data-index="0">
+                    <img src="images/la-carbonara.jpg" alt="Façade La Carbonara" class="gallery-image" loading="lazy">
+                    <div class="gallery-overlay"><p class="text-white font-display text-xl">Notre Façade</p></div>
+                </div>
+                <div class="masonry-item" data-caption="Pizza Artisanale" data-index="1">
+                    <img src="images/tres-bonne-pizza-du-chef_rotated_90.jpg" alt="Pizza du chef" class="gallery-image" loading="lazy">
+                    <div class="gallery-overlay"><p class="text-white font-display text-xl">Pizza Artisanale</p></div>
+                </div>
+                <div class="masonry-item" data-caption="Notre Ambiance" data-index="2">
+                    <img src="images/20180525-210514-largejpg.jpg" alt="Intérieur restaurant" class="gallery-image" loading="lazy">
+                    <div class="gallery-overlay"><p class="text-white font-display text-xl">Notre Ambiance</p></div>
+                </div>
+                <div class="masonry-item" data-caption="Art de Vivre" data-index="3">
+                    <img src="images/Capture d'écran 2026-02-12 à 12.44.29.png" alt="Art de vivre" class="gallery-image" loading="lazy">
+                    <div class="gallery-overlay"><p class="text-white font-display text-xl">Art de Vivre</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+        <button id="lightbox-close" aria-label="Fermer" class="absolute top-4 right-4 text-white/70 hover:text-white w-12 h-12 flex items-center justify-center rounded-full hover:bg-white/10 transition-all">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <button id="lightbox-prev" aria-label="Précédent" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white w-12 h-12 flex items-center justify-center rounded-full hover:bg-white/10 transition-all">
+            <i data-lucide="chevron-left" class="w-7 h-7"></i>
+        </button>
+        <button id="lightbox-next" aria-label="Suivant" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white w-12 h-12 flex items-center justify-center rounded-full hover:bg-white/10 transition-all">
+            <i data-lucide="chevron-right" class="w-7 h-7"></i>
+        </button>
+        <div class="max-w-4xl w-full mx-auto text-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-full object-contain rounded-lg shadow-2xl mx-auto">
+            <p id="lightbox-caption" class="text-white/70 font-display italic text-xl mt-4"></p>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section id="avis" class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-terracotta-500 font-medium uppercase tracking-widest text-sm">Ils nous font confiance</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-3">Nos Clients</h2>
+                <div class="flex justify-center items-center gap-1 mt-2">
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    <span class="ml-2 text-gray-400 text-sm">4.8/5 sur Google</span>
+                </div>
+            </div>
+            <div class="testimonials-wrapper">
+                <div class="testimonials-track" id="testimonials-track">
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"La meilleure carbonara hors d'Italie ! Le guanciale est d'une qualité exceptionnelle et l'ambiance vraiment chaleureuse."</p><div class="author"><div class="avatar">M</div><div><strong>Marie L.</strong><span>Thonon-les-Bains</span></div></div></div>
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"Un dîner magique pour notre anniversaire. Le service est attentionné, les plats sublimes. On y retourne chaque mois !"</p><div class="author"><div class="avatar">T</div><div><strong>Thomas & Sophie</strong><span>Évian-les-Bains</span></div></div></div>
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"Les pâtes fraîches maison sont incomparables. On sent vraiment la qualité des ingrédients importés d'Italie. Bravo au chef !"</p><div class="author"><div class="avatar">P</div><div><strong>Pierre M.</strong><span>Genève</span></div></div></div>
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"Le tiramisu maison est divin. Cadre rustique et élégant, personnel adorable. Une adresse incontournable du lac Léman !"</p><div class="author"><div class="avatar">C</div><div><strong>Céline R.</strong><span>Annecy</span></div></div></div>
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"Notre repas de famille dominical a été une vraie fête ! Le risotto ai funghi était exceptionnel, comme à Rome."</p><div class="author"><div class="avatar">L</div><div><strong>Lucie B.</strong><span>Thonon-les-Bains</span></div></div></div>
+                    <!-- Duplicates for seamless loop -->
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"La meilleure carbonara hors d'Italie ! Le guanciale est d'une qualité exceptionnelle et l'ambiance vraiment chaleureuse."</p><div class="author"><div class="avatar">M</div><div><strong>Marie L.</strong><span>Thonon-les-Bains</span></div></div></div>
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"Un dîner magique pour notre anniversaire. Le service est attentionné, les plats sublimes. On y retourne chaque mois !"</p><div class="author"><div class="avatar">T</div><div><strong>Thomas & Sophie</strong><span>Évian-les-Bains</span></div></div></div>
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"Les pâtes fraîches maison sont incomparables. On sent vraiment la qualité des ingrédients importés d'Italie. Bravo au chef !"</p><div class="author"><div class="avatar">P</div><div><strong>Pierre M.</strong><span>Genève</span></div></div></div>
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"Le tiramisu maison est divin. Cadre rustique et élégant, personnel adorable. Une adresse incontournable du lac Léman !"</p><div class="author"><div class="avatar">C</div><div><strong>Céline R.</strong><span>Annecy</span></div></div></div>
+                    <div class="tcard"><div class="stars">★★★★★</div><p>"Notre repas de famille dominical a été une vraie fête ! Le risotto ai funghi était exceptionnel, comme à Rome."</p><div class="author"><div class="avatar">L</div><div><strong>Lucie B.</strong><span>Thonon-les-Bains</span></div></div></div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="#" class="inline-flex items-center gap-2 text-terracotta-600 hover:text-terracotta-700 font-medium transition-colors">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    Voir tous les avis sur Google
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-charcoal text-white">
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div class="reveal-up">
+                    <h3 class="font-display text-2xl font-bold mb-6 text-terracotta-400">Contact</h3>
+                    <div class="space-y-4">
+                        <a href="https://maps.google.com/?q=Place+du+Marché,+74200+Thonon-les-Bains" target="_blank" rel="noopener" class="flex items-start gap-3 hover:text-terracotta-300 transition-colors group">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-terracotta-400 mt-1 flex-shrink-0 group-hover:scale-110 transition-transform"></i>
+                            <div><p class="font-medium">Adresse</p><p class="text-gray-300 text-sm">Place du Marché<br>74200 Thonon-les-Bains</p></div>
+                        </a>
+                        <a href="tel:+33450XXXXXX" class="flex items-start gap-3 hover:text-terracotta-300 transition-colors group">
+                            <i data-lucide="phone" class="w-5 h-5 text-terracotta-400 mt-1 flex-shrink-0 group-hover:scale-110 transition-transform"></i>
+                            <div><p class="font-medium">Téléphone</p><p class="text-gray-300 text-sm">04 50 XX XX XX</p></div>
+                        </a>
+                        <a href="mailto:contact@lacarbonara-thonon.fr" class="flex items-start gap-3 hover:text-terracotta-300 transition-colors group">
+                            <i data-lucide="mail" class="w-5 h-5 text-terracotta-400 mt-1 flex-shrink-0 group-hover:scale-110 transition-transform"></i>
+                            <div><p class="font-medium">Email</p><p class="text-gray-300 text-sm">contact@lacarbonara-thonon.fr</p></div>
+                        </a>
+                    </div>
+                </div>
+                <div class="reveal-up">
+                    <h3 class="font-display text-2xl font-bold mb-6 text-terracotta-400">Horaires</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-terracotta-400 flex-shrink-0"></i>
+                            <div><p class="font-medium">Mardi — Samedi</p><p class="text-gray-300 text-sm">12h00–14h00 · 19h00–22h00</p></div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-terracotta-400 flex-shrink-0"></i>
+                            <div><p class="font-medium">Dimanche</p><p class="text-gray-300 text-sm">12h00–14h00</p></div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-red-400 flex-shrink-0"></i>
+                            <div><p class="font-medium">Lundi</p><p class="text-gray-300 text-sm">Fermé</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-up">
+                    <h3 class="font-display text-2xl font-bold mb-6 text-terracotta-400">Suivez-nous</h3>
+                    <div class="flex gap-4 mb-6">
+                        <a href="#" aria-label="Facebook" class="social-icon w-12 h-12 bg-white/10 hover:bg-terracotta-600 rounded-full flex items-center justify-center transition-all duration-300"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" aria-label="Instagram" class="social-icon w-12 h-12 bg-white/10 hover:bg-terracotta-600 rounded-full flex items-center justify-center transition-all duration-300"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" aria-label="Twitter" class="social-icon w-12 h-12 bg-white/10 hover:bg-terracotta-600 rounded-full flex items-center justify-center transition-all duration-300"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                    <a href="#" class="flex items-center gap-3 bg-white/5 hover:bg-white/10 p-4 rounded-xl transition-all duration-300 group">
+                        <span class="text-yellow-400 text-lg">★★★★★</span>
+                        <span class="text-gray-300 text-sm group-hover:text-terracotta-400 transition-colors">Laissez un avis Google →</span>
+                    </a>
+                </div>
+            </div>
+            <div class="mb-12 rounded-2xl overflow-hidden shadow-2xl">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2759.7246892686434!2d6.476636876642795!3d46.37071737110611!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478ec28e5a5d5f5b%3A0x8d8c3e5f5e5e5e5e!2sThonon-les-Bains!5e0!3m2!1sfr!2sfr!4v1644512345678!5m2!1sfr!2sfr"
+                    width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" title="Localisation La Carbonara"></iframe>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2026 La Carbonara · Tous droits réservés ·
+                    <a href="#" class="hover:text-terracotta-400 transition-colors">Mentions légales</a> ·
+                    <a href="#" class="hover:text-terracotta-400 transition-colors">Politique de confidentialité</a>
+                </p>
+                <p class="text-gray-500 text-xs mt-2 font-display italic">Fatto con amore a Thonon-les-Bains</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-6 right-6 z-[200] opacity-0 -translate-y-4 transition-all duration-500 pointer-events-none">
+        <div class="bg-charcoal text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 min-w-[260px]">
+            <div id="toast-icon" class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-green-500">
+                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+                <p id="toast-title" class="font-semibold text-sm"></p>
+                <p id="toast-message" class="text-gray-300 text-xs mt-0.5"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // NAVBAR
+        const navbar = document.getElementById('navbar');
+        const navLogo = document.querySelector('.nav-logo');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.style.background = 'rgba(255,255,255,0.97)';
+                navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.08)';
+                navLogo.style.color = '#a53e2b';
+                navLinks.forEach(l => { l.style.color = '#2d3436'; });
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.boxShadow = 'none';
+                navLogo.style.color = 'white';
+                navLinks.forEach(l => { l.style.color = 'rgba(255,255,255,0.9)'; });
+            }
+        });
+
+        // Active nav on scroll
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    navLinks.forEach(l => {
+                        l.classList.toggle('nav-active', l.getAttribute('href') === '#' + e.target.id);
+                    });
+                }
+            });
+        }, { threshold: 0.4 }).observe && sections.forEach(s =>
+            new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) navLinks.forEach(l =>
+                        l.classList.toggle('nav-active', l.getAttribute('href') === '#' + e.target.id));
+                });
+            }, { threshold: 0.35 }).observe(s)
+        );
+
+        // MOBILE MENU
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let menuOpen = false;
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden', !menuOpen);
+            menuIcon.setAttribute('data-lucide', menuOpen ? 'x' : 'menu');
+            lucide.createIcons();
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            menuOpen = false; mobileMenu.classList.add('hidden');
+            menuIcon.setAttribute('data-lucide', 'menu'); lucide.createIcons();
+        }));
+
+        // HERO ANIMATION
+        ['.hero-subtitle', '.hero-title', '.hero-text', '.hero-buttons'].forEach((sel, i) => {
+            setTimeout(() => {
+                const el = document.querySelector(sel);
+                if (el) { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; el.style.transition = 'all 0.9s cubic-bezier(0.16,1,0.3,1)'; }
+            }, 200 + i * 250);
+        });
+
+        // BACK TO TOP
+        const btt = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            const show = window.scrollY > 500;
+            btt.style.opacity = show ? '1' : '0';
+            btt.style.transform = show ? 'translateY(0)' : 'translateY(16px)';
+        });
+        btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // SCROLL REVEAL
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+        document.querySelectorAll('.reveal-up,.reveal-left,.reveal-right,.stat-item').forEach(el => revealObs.observe(el));
+
+        // COUNTERS
+        new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                const el = e.target, target = +el.dataset.target, step = target / (2000 / 16);
+                let cur = 0;
+                const t = setInterval(() => { cur = Math.min(cur + step, target); el.textContent = Math.floor(cur); if (cur >= target) clearInterval(t); }, 16);
+                e.target._obs.unobserve(el);
+            });
+        }, { threshold: 0.5 }).observe && document.querySelectorAll('.counter').forEach(el => {
+            const obs = new IntersectionObserver((entries) => {
+                if (!entries[0].isIntersecting) return;
+                const target = +el.dataset.target, step = target / (2000 / 16);
+                let cur = 0;
+                const t = setInterval(() => { cur = Math.min(cur + step, target); el.textContent = Math.floor(cur); if (cur >= target) clearInterval(t); }, 16);
+                obs.unobserve(el);
+            }, { threshold: 0.5 });
+            obs.observe(el);
+        });
+
+        // MENU TABS
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.menu-panel').forEach(p => p.classList.add('hidden'));
+                const panel = document.getElementById('tab-' + tab.dataset.tab);
+                panel.classList.remove('hidden');
+                panel.querySelectorAll('.menu-item').forEach((item, i) => {
+                    item.style.opacity = '0'; item.style.transform = 'translateY(16px)';
+                    setTimeout(() => { item.style.transition = 'all 0.4s ease'; item.style.opacity = '1'; item.style.transform = 'translateY(0)'; }, i * 80);
+                });
+            });
+        });
+        // Init first tab items
+        document.querySelectorAll('#tab-antipasti .menu-item').forEach((item, i) => {
+            item.style.opacity = '0'; item.style.transform = 'translateY(16px)';
+            const obs = new IntersectionObserver((entries) => {
+                if (!entries[0].isIntersecting) return;
+                setTimeout(() => { item.style.transition = 'all 0.5s ease'; item.style.opacity = '1'; item.style.transform = 'translateY(0)'; }, i * 100);
+                obs.unobserve(item);
+            }, { threshold: 0.1 });
+            obs.observe(item);
+        });
+
+        // LIGHTBOX
+        const galleryItems = [...document.querySelectorAll('.masonry-item')];
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbCaption = document.getElementById('lightbox-caption');
+        let lbIndex = 0;
+
+        function openLb(i) {
+            lbIndex = i;
+            lbImg.src = galleryItems[i].querySelector('img').src;
+            lbImg.alt = galleryItems[i].querySelector('img').alt;
+            lbCaption.textContent = galleryItems[i].dataset.caption || '';
+            lightbox.classList.remove('hidden'); lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLb() {
+            lightbox.classList.add('hidden'); lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        galleryItems.forEach((item, i) => item.addEventListener('click', () => openLb(i)));
+        document.getElementById('lightbox-close').addEventListener('click', closeLb);
+        document.getElementById('lightbox-prev').addEventListener('click', () => openLb((lbIndex - 1 + galleryItems.length) % galleryItems.length));
+        document.getElementById('lightbox-next').addEventListener('click', () => openLb((lbIndex + 1) % galleryItems.length));
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+        document.addEventListener('keydown', e => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLb();
+            if (e.key === 'ArrowLeft') openLb((lbIndex - 1 + galleryItems.length) % galleryItems.length);
+            if (e.key === 'ArrowRight') openLb((lbIndex + 1) % galleryItems.length);
+        });
+
+        // TESTIMONIALS AUTO-SCROLL
+        const track = document.getElementById('testimonials-track');
+        let pos = 0, paused = false;
+        track.addEventListener('mouseenter', () => paused = true);
+        track.addEventListener('mouseleave', () => paused = false);
+        (function scroll() {
+            if (!paused) { pos += 0.4; if (pos >= track.scrollWidth / 2) pos = 0; track.style.transform = `translateX(-${pos}px)`; }
+            requestAnimationFrame(scroll);
+        })();
+
+        // FORM
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+        const form = document.getElementById('reservation-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        function showToast(title, msg, ok = true) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = msg;
+            icon.style.background = ok ? '#22c55e' : '#ef4444';
+            icon.innerHTML = ok
+                ? '<svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>'
+                : '<svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
+            toast.style.opacity = '1'; toast.style.transform = 'translateY(0)'; toast.style.pointerEvents = 'auto';
+            setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(-16px)'; toast.style.pointerEvents = 'none'; }, 4500);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg> Envoi en cours...';
+            await new Promise(r => setTimeout(r, 1500));
+            showToast('Réservation envoyée !', 'Nous vous confirmerons sous 24h par email.');
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i data-lucide="check-circle" class="w-5 h-5"></i> Confirmer la réservation';
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
